@@ -1,0 +1,19 @@
+---
+/**
+ * Reveal-on-scroll wrapper. Emits `data-rv` + `style="--d:<delay>ms"` so the
+ * staggered reveal in global.css applies. Polymorphic via `as` so it never
+ * forces an extra wrapper element where a semantic tag is required.
+ *
+ *   <Reveal as="h2" class="sub-title" delay={60}>Resume</Reveal>
+ */
+interface Props {
+  as?: string;
+  delay?: number;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { as: Tag = 'div', delay = 0, class: className, ...rest } = Astro.props;
+---
+
+<Tag class={className} data-rv style={`--d:${delay}ms`} {...rest}><slot /></Tag>

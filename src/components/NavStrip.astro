@@ -1,0 +1,21 @@
+---
+import { rv } from '../lib/reveal.ts';
+
+const navItems = [
+  { href: '/resume', lbl: 'Resume', desc: 'Where I’ve been and what I’ve done.' },
+  { href: '/projects', lbl: 'Projects', desc: 'Work I’ve built on the side.' },
+  { href: '/writing', lbl: 'Writing', desc: 'Notes and ramblings.' },
+];
+---
+
+<nav class="nav-strip" aria-label="Sections">
+  {
+    navItems.map((item, i) => (
+      <a class="nc" href={item.href} {...rv(340 + i * 80)}>
+        <span class="nc-lbl">{item.lbl}</span>
+        <span class="nc-desc">{item.desc}</span>
+        <span class="nc-arr" aria-hidden="true">&#x2197;</span>
+      </a>
+    ))
+  }
+</nav>

@@ -1,0 +1,24 @@
+---
+import { rv } from '../lib/reveal.ts';
+import { monthYear } from '../lib/date.ts';
+
+interface Props {
+  href: string;
+  title: string;
+  note: string;
+  date: Date;
+  delay?: number;
+}
+
+const { href, title, note, date, delay = 0 } = Astro.props;
+---
+
+<a class="wi" href={href} {...rv(delay)}>
+  <div class="wi-body">
+    <div class="wi-title">{title}</div>
+    <div class="wi-note">{note}</div>
+  </div>
+  <div class="wi-meta">
+    <span class="wi-date">{monthYear(date)}</span>
+  </div>
+</a>

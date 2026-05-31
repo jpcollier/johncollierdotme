@@ -1,0 +1,254 @@
+/* ============================================================
+   COLLIER DESIGN SYSTEM — Tokens
+   ------------------------------------------------------------
+   Swiss International Style, warmed by a Pan Am cream ground.
+   Pure ink. Signal red. Navy. Gold for restraint, never glitter.
+
+   NOTE: the prototype's `@import url(...Google Fonts...)` has been
+   removed here — fonts are loaded via <link rel="preconnect"> +
+   stylesheet in Base.astro's <head> so they don't block render.
+   Everything else below is verbatim from colors_and_type.css.
+   ============================================================ */
+
+:root {
+  /* --------------------------------------------------------
+     COLOR — RAW PALETTE
+     Named for what they are. Use semantic vars below in UI.
+     -------------------------------------------------------- */
+
+  /* Paper — warm cream ground, the brand's "white" */
+  --paper-50:  #FBF6EA;
+  --paper-100: #F4EBD9;   /* canonical paper */
+  --paper-200: #ECE0C6;
+  --paper-300: #DDD0B2;
+
+  /* Ink — near-black, never #000 in body */
+  --ink-900: #111111;     /* canonical ink */
+  --ink-800: #1F1F1F;
+  --ink-700: #2E2E2E;
+  --ink-600: #555555;
+  --ink-500: #7A7A7A;
+  --ink-400: #9C988E;     /* warm gray, paper-tinted */
+  --ink-300: #BFBAAB;
+  --ink-200: #DAD4C3;
+  --ink-100: #ECE7D8;
+
+  /* Signal — red. Swiss accent + MTA echo (1/2/3 bullet). */
+  --signal-700: #8A1E1A;
+  --signal-600: #B0241D;
+  --signal-500: #C8102E;  /* canonical signal red */
+  --signal-400: #E04638;
+
+  /* Indigo — navy, the Pan Am hold-over, secondary */
+  --indigo-900: #08182B;
+  --indigo-800: #0E2A47;  /* canonical navy */
+  --indigo-700: #16406B;
+  --indigo-500: #2F6BB0;
+
+  /* Gold — a single warm tertiary. Use sparingly. */
+  --gold-600: #A8862C;
+  --gold-500: #C9A961;    /* canonical gold */
+  --gold-300: #E4CE96;
+
+  /* Pure white — for printed cards / overlays. Not the default ground. */
+  --white: #FFFFFF;
+  --black: #000000;
+
+  /* --------------------------------------------------------
+     COLOR — SEMANTIC
+     Always reference these in components.
+     -------------------------------------------------------- */
+  --bg:           var(--paper-100);
+  --bg-raised:   var(--paper-50);
+  --bg-sunken:   var(--paper-200);
+  --bg-inverse:  var(--ink-900);
+  --bg-card:     var(--white);
+
+  --fg:          var(--ink-900);
+  --fg-muted:    var(--ink-600);
+  --fg-subtle:   var(--ink-500);
+  --fg-faint:    var(--ink-400);
+  --fg-inverse:  var(--paper-100);
+  --fg-on-signal:var(--paper-50);
+
+  --accent:      var(--signal-500);
+  --accent-fg:   var(--paper-50);
+  --link:        var(--signal-600);
+  --link-hover:  var(--signal-700);
+
+  --rule:        var(--ink-900);   /* hairlines & mastheads are dark */
+  --rule-soft:   var(--ink-200);
+  --rule-faint:  var(--ink-100);
+
+  /* --------------------------------------------------------
+     TYPE — FAMILIES
+     Inter substitutes Helvetica / Akzidenz-Grotesk for web.
+     Inter Tight is used at display sizes for tighter set.
+     -------------------------------------------------------- */
+  --font-sans:    "Inter", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  --font-display: "Inter Tight", "Inter", "Helvetica Neue", "Helvetica", sans-serif;
+  --font-mono:    "IBM Plex Mono", "SF Mono", "Menlo", "Consolas", monospace;
+
+  /* --------------------------------------------------------
+     TYPE — SCALE (modular, Swiss-tight)
+     -------------------------------------------------------- */
+  --fs-display-2xl: 96px;
+  --fs-display-xl:  72px;
+  --fs-display-l:   56px;
+  --fs-h1:          44px;
+  --fs-h2:          32px;
+  --fs-h3:          24px;
+  --fs-h4:          20px;
+  --fs-body-lg:     18px;
+  --fs-body:        16px;
+  --fs-small:       14px;
+  --fs-micro:       12px;
+  --fs-eyebrow:     11px;
+
+  --lh-tight:    1.05;
+  --lh-snug:     1.18;
+  --lh-normal:   1.45;
+  --lh-loose:    1.6;
+
+  --tracking-display: -0.02em;
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.04em;
+  --tracking-caps:    0.14em;    /* eyebrows, signage labels */
+
+  /* --------------------------------------------------------
+     SPACING — 4px base, but actually used on an 8px rhythm
+     -------------------------------------------------------- */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* --------------------------------------------------------
+     RADII — Swiss is square. These exist for inputs only.
+     -------------------------------------------------------- */
+  --radius-0:    0;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-pill: 999px;        /* roundels & route bullets only */
+
+  /* --------------------------------------------------------
+     BORDERS — hairline ink, never gray-soft on primary chrome
+     -------------------------------------------------------- */
+  --border-hair:   1px solid var(--rule);
+  --border-soft:   1px solid var(--rule-soft);
+  --border-thick:  2px solid var(--rule);
+  --border-bar:    4px solid var(--rule);     /* mastheads */
+  --border-rule:   8px solid var(--rule);     /* section dividers */
+
+  /* --------------------------------------------------------
+     SHADOWS — almost never. Use rules and borders instead.
+     -------------------------------------------------------- */
+  --shadow-none:  none;
+  --shadow-print: 0 1px 0 var(--ink-200), 0 8px 24px -16px rgba(17,17,17,0.18);
+  --shadow-card:  0 2px 0 var(--ink-900);                       /* offset print look */
+  --shadow-stamp: 4px 4px 0 var(--ink-900);                     /* poster-stamp */
+
+  /* --------------------------------------------------------
+     MOTION — restrained. Swiss design barely moves.
+     -------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --ease-out:      cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast:      120ms;
+  --dur-base:      200ms;
+  --dur-slow:      320ms;
+
+  /* --------------------------------------------------------
+     LAYOUT — strict grid
+     -------------------------------------------------------- */
+  --col-count: 12;
+  --col-gap:   24px;
+  --measure:   68ch;             /* body text max line length */
+  --container: 1240px;
+}
+
+/* ============================================================
+   ELEMENT DEFAULTS
+   ============================================================ */
+html { background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+body { font-size: var(--fs-body); line-height: var(--lh-normal); -webkit-font-smoothing: antialiased; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--fg);
+  margin: 0;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  font-weight: 700;
+}
+h1 { font-size: var(--fs-h1); letter-spacing: var(--tracking-display); line-height: var(--lh-tight); font-weight: 800; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+
+p { margin: 0 0 var(--space-4) 0; max-width: var(--measure); }
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--link-hover); }
+
+hr {
+  border: 0;
+  border-top: var(--border-hair);
+  margin: var(--space-6) 0;
+}
+
+/* Eyebrow / signage label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--fg-muted);
+}
+
+/* Masthead rule — the hairline + thick rule duo */
+.masthead-rule {
+  border-top: var(--border-bar);
+  border-bottom: var(--border-hair);
+  height: 6px;
+}
+
+/* MTA-style roundel — used for bullets, section numbers */
+.roundel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: var(--radius-pill);
+  background: var(--ink-900);
+  color: var(--paper-50);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9em;
+  line-height: 1;
+}
+.roundel--signal { background: var(--signal-500); }
+.roundel--indigo { background: var(--indigo-800); }
+.roundel--gold   { background: var(--gold-500); color: var(--ink-900); }
+
+/* Numeric / tabular figures — for data tables, schedules */
+.tabular { font-variant-numeric: tabular-nums; }

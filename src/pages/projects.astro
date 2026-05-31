@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectItem from '../components/ProjectItem.astro';
+import { PROJECTS } from '../data/projects.ts';
+import { rv } from '../lib/reveal.ts';
+---
+
+<Base title="Projects — John Collier" description="Work John Collier has built on the side.">
+  <div class="sub">
+    <div class="sub-hd" {...rv(0)}>
+      <h2 class="sub-title">Projects</h2>
+    </div>
+    <ul class="proj-list">
+      {PROJECTS.map((p, i) => <ProjectItem entry={p} delay={80 + i * 80} />)}
+    </ul>
+  </div>
+</Base>

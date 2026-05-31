@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Subway car">
+  <g fill="#111111">
+    <path d="M16 16 a16 16 0 0 1 16 -16 h176 a16 16 0 0 1 16 16 v40 a8 8 0 0 1 -8 8 h-208 a8 8 0 0 1 -8 -8 z"></path>
+    <rect x="40" y="22" width="36" height="20" fill="#F4EBD9"></rect>
+    <rect x="86" y="22" width="36" height="20" fill="#F4EBD9"></rect>
+    <rect x="132" y="22" width="36" height="20" fill="#F4EBD9"></rect>
+    <rect x="178" y="22" width="36" height="20" fill="#F4EBD9"></rect>
+    <circle cx="44" cy="72" r="8"></circle>
+    <circle cx="196" cy="72" r="8"></circle>
+  </g>
+</svg>

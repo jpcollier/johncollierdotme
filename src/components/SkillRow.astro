@@ -1,0 +1,16 @@
+---
+import type { SkillEntry } from '../data/skills.ts';
+import { rv } from '../lib/reveal.ts';
+
+interface Props {
+  entry: SkillEntry;
+  delay?: number;
+}
+
+const { entry, delay = 0 } = Astro.props;
+---
+
+<div class="skill-row" {...rv(delay)}>
+  <dt class="skill-k">{entry.group}</dt>
+  <dd class="skill-v">{entry.items}</dd>
+</div>

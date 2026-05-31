@@ -1,0 +1,63 @@
+---
+/**
+ * Branded frame for an in-post figure (interactive or static). MDX-embedded
+ * components don't inherit `.post-prose` typography, so this pulls directly
+ * from tokens.css to stay on-brand. Width matches the prose measure.
+ */
+interface Props {
+  caption?: string;
+  source?: string;
+}
+
+const { caption, source } = Astro.props;
+---
+
+<figure class="fig">
+  <div class="fig-frame">
+    <slot />
+  </div>
+  {
+    caption && (
+      <figcaption class="fig-cap">
+        <span class="fig-marker" aria-hidden="true" />
+        <span>{caption}</span>
+      </figcaption>
+    )
+  }
+  {source && <p class="fig-source">{source}</p>}
+</figure>
+
+<style>
+  .fig {
+    margin: 38px auto;
+    max-width: 64ch;
+  }
+  .fig-frame {
+    border: 1px solid var(--rule-soft);
+    background: var(--bg-raised);
+    padding: 18px 18px 10px;
+  }
+  .fig-cap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+  .fig-marker {
+    width: 7px;
+    height: 7px;
+    background: var(--signal-500);
+    flex-shrink: 0;
+  }
+  .fig-source {
+    margin: 4px 0 0;
+    max-width: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-faint);
+  }
+</style>

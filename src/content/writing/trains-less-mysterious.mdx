@@ -1,0 +1,26 @@
+---
+title: On making the trains a little less mysterious
+note: What public dashboards can and can’t do for institutional trust.
+tag: transit
+date: 2025-04-01
+read: 5 min
+---
+
+import ExampleChart from '../../components/charts/ExampleChart.tsx';
+import Figure from '../../components/charts/Figure.astro';
+
+Every few weeks someone emails to ask why a number on one of our dashboards went up. I love these emails. They mean the thing is being read — that a chart built in a fluorescent office somewhere made it out into the world and landed in front of a person who cared enough to write back.
+
+There’s a hopeful story people tell about transparency: publish the data, and trust will follow. I’ve come to think that’s only half right. A dashboard doesn’t earn trust by being comprehensive. It earns it by being honest about what it doesn’t know.
+
+> The most trustworthy chart I ever shipped had a footnote longer than its title.
+
+When we launched the congestion pricing metrics, the instinct from every direction was to add more — more cuts, more granularity, more confidence. The thing that actually moved the needle was subtraction: fewer numbers, each one we could stand behind, each one with a plain sentence saying where it came from.
+
+<Figure caption="Weekday vehicle entries into the congestion zone" source="Illustrative — figures stylized for this post.">
+  <ExampleChart client:visible />
+</Figure>
+
+People can sit with uncertainty. What they can’t forgive is the feeling of being managed. A dashboard that pretends to certainty it doesn’t have isn’t transparent — it’s just a prettier kind of opacity.
+
+So the trains stay a little mysterious. That’s fine. The goal was never to explain everything. It was to be the kind of institution that shows its work, and trusts you to read it.

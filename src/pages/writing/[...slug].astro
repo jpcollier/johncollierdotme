@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { rv } from '../../lib/reveal.ts';
+import { monthYear } from '../../lib/date.ts';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('writing')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, next: posts[(i + 1) % posts.length] },
+  }));
+}
+
+const { post, next } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={`${post.data.title} — John Collier`} description={post.data.note}>
+  <article class="post">
+    <div class="post-meta" {...rv(0)}>
+      <span>{monthYear(post.data.date)}</span>
+      <span class="post-dot">·</span>
+      <span>{post.data.read} read</span>
+    </div>
+    <h1 class="post-title" {...rv(60)}>{post.data.title}</h1>
+    <div class="post-prose" {...rv(120)}>
+      <Content />
+    </div>
+    <div class="post-foot" {...rv(40)}>
+      <a class="post-next" href={`/writing/${next.id}`}>
+        <span class="post-next-lbl">Next</span>
+        <span class="post-next-title">{next.data.title} <span class="arr">&#8594;</span></span>
+      </a>
+      <a class="post-all" href="/writing"><span aria-hidden="true">&#8592;</span> All writing</a>
+    </div>
+  </article>
+</Base>

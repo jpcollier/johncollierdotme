@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import WritingRow from '../../components/WritingRow.astro';
+import { getCollection } from 'astro:content';
+import { rv } from '../../lib/reveal.ts';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base title="Writing — John Collier" description="Notes and ramblings by John Collier.">
+  <div class="sub">
+    <div class="sub-hd" {...rv(0)}>
+      <h2 class="sub-title">Writing</h2>
+    </div>
+    <nav class="w-list" aria-label="All writing">
+      {
+        posts.map((p, i) => (
+          <WritingRow
+            href={`/writing/${p.id}`}
+            title={p.data.title}
+            note={p.data.note}
+            date={p.data.date}
+            delay={80 + i * 70}
+          />
+        ))
+      }
+    </nav>
+  </div>
+</Base>

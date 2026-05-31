@@ -1,0 +1,25 @@
+---
+import type { WorkEntry } from '../data/work.ts';
+import { rv } from '../lib/reveal.ts';
+
+interface Props {
+  entry: WorkEntry;
+  delay?: number;
+}
+
+const { entry, delay = 0 } = Astro.props;
+const isNow = entry.years.includes('present');
+---
+
+<li class="xp" {...rv(delay)}>
+  <div class="xp-head">
+    <div class="xp-id">
+      <p class="xp-role">{entry.role}</p>
+      <p class="xp-org">{entry.org} <span class="xp-loc">· {entry.loc}</span></p>
+    </div>
+    <span class={'xp-yr' + (isNow ? ' xp-now' : '')}>{entry.years}</span>
+  </div>
+  <ul class="xp-bul">
+    {entry.bullets.map((b) => <li>{b}</li>)}
+  </ul>
+</li>

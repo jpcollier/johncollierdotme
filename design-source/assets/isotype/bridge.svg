@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-label="Bridge">
+  <g fill="#111111">
+    <rect x="0" y="100" width="240" height="6"></rect>
+    <rect x="20" y="106" width="6" height="34"></rect>
+    <rect x="214" y="106" width="6" height="34"></rect>
+    <rect x="60" y="106" width="2" height="34"></rect>
+    <rect x="100" y="106" width="2" height="34"></rect>
+    <rect x="140" y="106" width="2" height="34"></rect>
+    <rect x="180" y="106" width="2" height="34"></rect>
+    <path d="M20 100 L60 36 L120 14 L180 36 L220 100 Z" fill="none" stroke="#111" stroke-width="6"></path>
+    <line x1="60" y1="36" x2="60" y2="100" stroke="#111" stroke-width="3"></line>
+    <line x1="120" y1="14" x2="120" y2="100" stroke="#111" stroke-width="3"></line>
+    <line x1="180" y1="36" x2="180" y2="100" stroke="#111" stroke-width="3"></line>
+  </g>
+</svg>

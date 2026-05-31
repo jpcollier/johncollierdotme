@@ -1,0 +1,19 @@
+---
+import type { EducationEntry } from '../data/education.ts';
+import { rv } from '../lib/reveal.ts';
+
+interface Props {
+  entry: EducationEntry;
+  delay?: number;
+}
+
+const { entry, delay = 0 } = Astro.props;
+---
+
+<li class="cv-row" {...rv(delay)}>
+  <div>
+    <p class="cv-role">{entry.role}</p>
+    <p class="cv-org">{entry.org} <span class="xp-loc">· {entry.note}</span></p>
+  </div>
+  <span class="cv-yr">{entry.years}</span>
+</li>

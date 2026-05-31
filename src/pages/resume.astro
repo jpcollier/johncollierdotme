@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Experience from '../components/Experience.astro';
+import CvRow from '../components/CvRow.astro';
+import SkillRow from '../components/SkillRow.astro';
+import { CV_WORK } from '../data/work.ts';
+import { CV_EDU } from '../data/education.ts';
+import { CV_SKILLS } from '../data/skills.ts';
+import { RESUME_SUMMARY } from '../data/profile.ts';
+import { rv } from '../lib/reveal.ts';
+---
+
+<Base title="Resume — John Collier" description={RESUME_SUMMARY}>
+  <div class="sub">
+    <div class="sub-hd" {...rv(0)}>
+      <h2 class="sub-title">Resume</h2>
+      <p class="resume-summary" {...rv(60)}>{RESUME_SUMMARY}</p>
+    </div>
+
+    <span class="sec-label" {...rv(120)}>Experience</span>
+    <ol class="xp-list">
+      {CV_WORK.map((c, i) => <Experience entry={c} delay={160 + i * 70} />)}
+    </ol>
+
+    <span class="sec-label" {...rv(120)}>Education</span>
+    <ul class="cv-list">
+      {CV_EDU.map((c, i) => <CvRow entry={c} delay={160 + i * 60} />)}
+    </ul>
+
+    <span class="sec-label" {...rv(120)}>Skills</span>
+    <dl class="skill-grid">
+      {CV_SKILLS.map((s, i) => <SkillRow entry={s} delay={160 + i * 50} />)}
+    </dl>
+  </div>
+</Base>

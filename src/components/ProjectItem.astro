@@ -1,0 +1,19 @@
+---
+import type { ProjectEntry } from '../data/projects.ts';
+import { rv } from '../lib/reveal.ts';
+
+interface Props {
+  entry: ProjectEntry;
+  delay?: number;
+}
+
+const { entry, delay = 0 } = Astro.props;
+---
+
+<li class="proj-item" {...rv(delay)}>
+  <div class="proj-top">
+    <span class="proj-title">{entry.title}</span>
+    <span class="proj-yr">{entry.year}</span>
+  </div>
+  <p class="proj-blurb">{entry.blurb}</p>
+</li>

@@ -1,0 +1,27 @@
+---
+import { NAME, INITIALS } from '../data/profile.ts';
+
+// Drive the back link off the current path:
+//   /                -> no back link (home)
+//   /writing/<slug>  -> "← All writing" to /writing
+//   anything else    -> "← Back" to /
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = path === '/';
+const isPost = path.startsWith('/writing/') && path !== '/writing';
+
+const back = isPost ? { href: '/writing', label: 'All writing' } : { href: '/', label: 'Back' };
+---
+
+<header class="mast">
+  <a class="mast-left" href="/" aria-label={`${NAME} — home`}>
+    <span class="badge">{INITIALS}</span>
+    <span class="mast-name">{NAME}</span>
+  </a>
+  {
+    !isHome && (
+      <a class="back-btn" href={back.href}>
+        <span aria-hidden="true">&#8592;</span> {back.label}
+      </a>
+    )
+  }
+</header>

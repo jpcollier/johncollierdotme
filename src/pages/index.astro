@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import NavStrip from '../components/NavStrip.astro';
+import { STMT } from '../data/profile.ts';
+import { rv } from '../lib/reveal.ts';
+---
+
+<Base>
+  <div class="intro">
+    <div class="intro-hero">
+      <h1 class="hl" {...rv(60)}>Hi, I'm John<span class="red">.</span></h1>
+      <p class="intro-stmt" {...rv(220)}>{STMT}</p>
+    </div>
+    <NavStrip />
+  </div>
+</Base>

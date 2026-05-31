@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 160" role="img" aria-label="Person standing">
+  <g fill="#111111">
+    <circle cx="40" cy="22" r="14"></circle>
+    <path d="M22 46 h36 a4 4 0 0 1 4 4 v40 a4 4 0 0 1 -4 4 h-8 v62 h-10 v-62 h-4 v62 h-10 v-62 h-8 a4 4 0 0 1 -4 -4 v-40 a4 4 0 0 1 4 -4 z"></path>
+  </g>
+</svg>

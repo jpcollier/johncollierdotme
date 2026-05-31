@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-label="City bus">
+  <g fill="#111111">
+    <path d="M8 30 a8 8 0 0 1 8 -8 h208 a8 8 0 0 1 8 8 v48 a8 8 0 0 1 -8 8 h-208 a8 8 0 0 1 -8 -8 z"></path>
+    <rect x="20" y="32" width="28" height="20" fill="#F4EBD9"></rect>
+    <rect x="56" y="32" width="36" height="20" fill="#F4EBD9"></rect>
+    <rect x="100" y="32" width="36" height="20" fill="#F4EBD9"></rect>
+    <rect x="144" y="32" width="36" height="20" fill="#F4EBD9"></rect>
+    <rect x="188" y="32" width="32" height="20" fill="#F4EBD9"></rect>
+    <rect x="20" y="60" width="200" height="2" fill="#F4EBD9"></rect>
+    <circle cx="44" cy="92" r="10"></circle>
+    <circle cx="196" cy="92" r="10"></circle>
+  </g>
+</svg>

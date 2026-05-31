@@ -1,0 +1,89 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Masthead from '../components/Masthead.astro';
+import { NAME } from '../data/profile.ts';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = NAME,
+  description = 'John Collier — New York–based data and public policy professional.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <!-- Fonts: preconnect + stylesheet in <head> (not a render-blocking CSS @import) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <ClientRouter />
+  </head>
+  <body>
+    <Masthead />
+    <main class="pv">
+      <slot />
+    </main>
+
+    <script>
+      // Ported from the prototype: scroll-reveal via IntersectionObserver,
+      // plus the .pv page fade-in. Re-run on every navigation because View
+      // Transitions don't re-execute module scripts.
+      function initReveal() {
+        const els = Array.from(document.querySelectorAll<HTMLElement>('[data-rv]'));
+        if (!els.length) return;
+        const io = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add('rv');
+                io.unobserve(en.target);
+              }
+            }),
+          { threshold: 0.08 }
+        );
+        els.forEach((e) => io.observe(e));
+        requestAnimationFrame(() => {
+          const vh = window.innerHeight;
+          els.forEach((e) => {
+            if (e.getBoundingClientRect().top < vh * 0.98) {
+              e.classList.add('rv');
+              io.unobserve(e);
+            }
+          });
+        });
+      }
+
+      function pageIn() {
+        const pv = document.querySelector('.pv');
+        if (pv) requestAnimationFrame(() => requestAnimationFrame(() => pv.classList.add('in')));
+      }
+
+      document.addEventListener('astro:page-load', () => {
+        pageIn();
+        initReveal();
+      });
+    </script>
+  </body>
+</html>
