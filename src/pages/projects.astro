@@ -13,5 +13,6 @@ import { rv } from '../lib/reveal.ts';
     <ul class="proj-list">
       {PROJECTS.map((p, i) => <ProjectItem entry={p} delay={80 + i * 80} />)}
     </ul>
+    <p class="proj-migration-note" {...rv(160)}>More projects coming — currently migrating work to this site.</p>
   </div>
 </Base>

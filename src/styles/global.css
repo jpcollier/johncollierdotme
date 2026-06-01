@@ -107,7 +107,7 @@ body { margin: 0; }
 .nc:hover .nc-arr { color: var(--paper-300); transform: translate(3px,-3px); }
 
 /* ── Sub-page shell ─────────────────────────────────────── */
-.sub { padding: 108px 52px 88px; max-width: 1000px; margin: 0 auto; }
+.sub { padding: 108px 52px 88px; max-width: 1080px; margin: 0 auto; }
 .sub-hd { margin-bottom: 52px; }
 .eyebrow {
   display: block; font-family: var(--font-mono); font-size: 11px;
@@ -157,7 +157,7 @@ body { margin: 0; }
 /* ── Resume: detailed experience ────────────────────────── */
 .resume-summary {
   margin: 18px 0 0; font-size: 16px; line-height: 1.6;
-  color: var(--fg-muted); max-width: 64ch;
+  color: var(--fg-muted); max-width: 90ch;
 }
 .xp-list { list-style: none; padding: 0; margin: 0; }
 .xp {
@@ -179,7 +179,7 @@ body { margin: 0; }
 .xp-bul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .xp-bul li {
   position: relative; padding-left: 20px;
-  font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); max-width: 70ch;
+  font-size: 14.5px; line-height: 1.55; color: var(--fg-muted); max-width: 88ch;
 }
 .xp-bul li::before {
   content: "\2013"; position: absolute; left: 0; top: 0;
@@ -202,6 +202,7 @@ body { margin: 0; }
 }
 
 /* ── Projects list ──────────────────────────────────────── */
+.proj-migration-note { font-size: 13px; color: var(--fg-subtle); margin: 48px 0 0; }
 .proj-list { list-style: none; padding: 0; margin: 0; }
 .proj-item {
   padding: 26px 0; border-bottom: 1px solid var(--rule-soft); cursor: pointer;
@@ -217,6 +218,7 @@ body { margin: 0; }
 .proj-item:hover .proj-title { color: var(--signal-500); }
 .proj-yr { font-family: var(--font-mono); font-size: 12px; color: var(--fg-subtle); white-space: nowrap; }
 .proj-blurb { font-size: 15px; line-height: 1.58; color: var(--fg-muted); margin: 8px 0 0; max-width: 64ch; }
+.proj-disclaimer { font-family: var(--font-mono); font-size: 11px; color: var(--fg-subtle); margin: 8px 0 0; }
 .proj-cta {
   display: inline-flex; align-items: center; gap: 7px;
   margin-top: 14px; background: none; border: none; padding: 0; cursor: pointer;
@@ -227,6 +229,19 @@ body { margin: 0; }
 .proj-item:hover .proj-cta { color: var(--signal-500); }
 .arr { display: inline-block; transition: transform .2s var(--ease-out); }
 .proj-item:hover .arr { transform: translateX(4px); }
+
+/* ── Writing placeholder ────────────────────────────────── */
+.w-placeholder { max-width: 60ch; margin-bottom: 52px; }
+.wp-version p { font-size: 16px; line-height: 1.7; color: var(--fg-muted); margin: 0 0 18px; }
+.wp-hidden { display: none; }
+.wp-btn {
+  margin-top: 28px;
+  background: none; border: 1px solid var(--rule-soft); padding: 10px 18px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-subtle);
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.wp-btn:hover { border-color: var(--fg-subtle); color: var(--fg); }
 
 /* ── Writing list ───────────────────────────────────────── */
 .w-list { list-style: none; padding: 0; margin: 0; }

@@ -13,10 +13,12 @@ export const CV_WORK: WorkEntry[] = [
     loc: 'New York, NY',
     years: 'May 2024 — present',
     bullets: [
-      'Coordinated data inputs and key analyses for congestion pricing’s inaugural evaluation report, under significant public and political scrutiny.',
-      'Lead development of public dashboards, open datasets, and reporting tools for congestion pricing on metrics.mta.info.',
-      'Build and maintain Apache Airflow pipelines in the MTA Data Lake, aligning CBDTP reporting with MTA-wide standards.',
-      'Coordinate cross-agency analytical work across B&T, MTA, NYC DOT, NYSDOT, and NYC Health tied to statutory reporting.',
+      'Coordinated data inputs and conducted key analyses for the program\'s inaugural evaluation report, navigating an environment of significant public and political scrutiny.',
+      'Monitor program data to surface anomalies, validate performance trends, and flag emerging operational risks across CBDTP reporting systems.',
+      'Translate complex operational, financial, and policy data into executive briefings and decision-support materials for senior leadership.',
+      'Lead development of public dashboards, open datasets, and reporting tools for congestion pricing on metrics.mta.info, improving data transparency and accessibility for policymakers, researchers, and the press.',
+      'Build and maintain Apache Airflow pipelines in the MTA Data Lake, modernizing B&T data workflows and aligning CBDTP reporting with MTA-wide infrastructure standards.',
+      'Support and coordinate cross-agency analytical work across B&T, MTA, NYC DOT, NYSDOT, and NYC Health Department, helping deliver research products tied to statutory reporting requirements.',
     ],
   },
   {
@@ -25,9 +27,9 @@ export const CV_WORK: WorkEntry[] = [
     loc: 'New York, NY',
     years: 'Jan 2022 — May 2024',
     bullets: [
-      'Partnered with homeless-response system leaders nationwide to scope analytical projects and deliver tailored data tools.',
-      'Developed KPIs and reporting frameworks to evaluate program effectiveness against organizational goals.',
-      'Owned a portfolio of web apps and data products end-to-end — development, maintenance, and documentation.',
+      'Partnered with local homeless response system leaders across the country to scope analytical projects and deliver tailored data tools, directly supporting strategic decision-making and program improvement.',
+      'Developed KPIs and reporting frameworks to evaluate program effectiveness and track progress against organizational goals.',
+      'Managed a portfolio of web applications and data products serving internal teams and community partners, owning development, maintenance, and documentation end-to-end.',
     ],
   },
   {
@@ -36,9 +38,10 @@ export const CV_WORK: WorkEntry[] = [
     loc: 'New York, NY',
     years: 'Nov 2019 — Jan 2022',
     bullets: [
-      'Led cities through WWC Certification, facilitating calls with mayors and leaders of prominent US cities.',
-      'Coordinated the launch of the City Budgeting for Equity and Recovery program in the wake of COVID-19.',
-      'Built Salesforce objects, flows, and reports to track city progress through certification pipelines.',
+      'Led cities through the What Works Cities Certification process, facilitating calls with mayors and other leaders of prominent US cities to evaluate their use of data and evidence in decision making.',
+      'Coordinated the development and launch of the City Budgeting for Equity and Recovery program, providing critical support to mayors and city financial leaders in the wake of COVID-19.',
+      'Developed and maintained Salesforce objects, flows, and reports to track city progress through certification pipelines and organizational workflows.',
+      'Performed statistical analysis, data cleaning, and database management for the organization to provide crucial insights and data-driven recommendations for programmatic decision-making.',
     ],
   },
   {
@@ -47,9 +50,19 @@ export const CV_WORK: WorkEntry[] = [
     loc: 'Columbus, OH',
     years: 'Jun 2018 — Aug 2019',
     bullets: [
-      'Scoped and led research on urban revitalization and smart growth that led to concrete policy changes.',
-      'Estimated the $180M economic impact of landbanking in Central Ohio through geospatial analysis.',
-      'Served as evaluator of a $3M grant, tracking neighborhood change through data and on-the-ground interviews.',
+      'Scoped, managed, and conducted high-quality research projects focused on issues and best practices related to urban revitalization and smart growth that led to concrete policy changes.',
+      'Provided technical assistance to leaders in Ohio cities on topics such as blight removal, affordable housing, downtown revitalization, and public-sector capacity building.',
+      'Estimated the $180 million economic impact of landbanking in Central Ohio through geospatial analysis of administrative datasets.',
+      'Served as an evaluator of a $3 million grant, tracking changes in neighborhood conditions through demographic/economic data as well as on-the-ground interviews.',
+    ],
+  },
+  {
+    role: 'Research Associate',
+    org: 'Greater Ohio Policy Center',
+    loc: 'Columbus, OH',
+    years: 'May 2017 — Jun 2018',
+    bullets: [
+      'Supported research projects and policy analysis on Ohio urban development issues, contributing to reports and publications on smart growth and economic revitalization.',
     ],
   },
 ];

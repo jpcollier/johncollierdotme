@@ -10,10 +10,14 @@ interface Props {
 const { entry, delay = 0 } = Astro.props;
 ---
 
-<li class="proj-item" {...rv(delay)}>
+<li class="proj-item" {...rv(delay)} onclick={entry.url ? `window.open('${entry.url}','_blank','noopener,noreferrer')` : undefined}>
   <div class="proj-top">
     <span class="proj-title">{entry.title}</span>
-    <span class="proj-yr">{entry.year}</span>
+    <span class="proj-top-right">
+      {entry.year && <span class="proj-yr">{entry.year}</span>}
+      {entry.url && <span class="proj-cta">View site <span class="arr">→</span></span>}
+    </span>
   </div>
   <p class="proj-blurb">{entry.blurb}</p>
+  {entry.disclaimer && <p class="proj-disclaimer">{entry.disclaimer}</p>}
 </li>

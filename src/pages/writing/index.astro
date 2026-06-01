@@ -14,6 +14,27 @@ const posts = (await getCollection('writing')).sort(
     <div class="sub-hd" {...rv(0)}>
       <h2 class="sub-title">Writing</h2>
     </div>
+
+    {posts.length === 0 && (
+      <div class="w-placeholder" {...rv(60)}>
+        <div class="wp-version" id="wp-human">
+          <p>In the era of LLMs, one thing that I am afraid of is losing my voice.</p>
+          <p>It is one thing to outsource writing code to LLMs, but it's another to outsource your thoughts, opinions, and ruminations.</p>
+          <p>There are times where outsourcing writing to LLMs isn't a moral dilemma for me. Maybe I use it to polish up an inconsequential email to make things more concise. But there are other times where I can already feel AI becoming a crutch. I form half-baked thoughts and hope that LLMs can fill in the gaps. That, I don't feel as great about.</p>
+          <p>I intend to fill this page out with short posts fully free of LLM-generated text. Will they suck? Maybe. But I want to make sure I am constantly exercising that muscle, because it's use it or lose it.</p>
+        </div>
+        <div class="wp-version wp-hidden" id="wp-ai">
+          <p>In the era of LLMs, one thing I worry about is losing my own voice.</p>
+          <p>It is one thing to use AI to write code, clean up a spreadsheet formula, or tighten an email that no one is going to remember five minutes later. I do not think every use of an LLM is some moral crisis.</p>
+          <p>But it feels different when I start outsourcing my thoughts, opinions, and half-formed ruminations. I can already feel the temptation: jot down the beginning of an idea, hand it to a model, and let it sand off the rough edges before I've even figured out what I really mean.</p>
+          <p>That is the part I do not feel great about.</p>
+          <p>So this page is for short posts written without LLM-generated text. They might be rough. Some might be bad. That is fine. The point is to keep using the muscle before it atrophies.</p>
+          <p>Use it or lose it.</p>
+        </div>
+        <button class="wp-btn" id="wp-btn">Rewrite with AI</button>
+      </div>
+    )}
+
     <nav class="w-list" aria-label="All writing">
       {
         posts.map((p, i) => (
@@ -29,3 +50,18 @@ const posts = (await getCollection('writing')).sort(
     </nav>
   </div>
 </Base>
+
+<script>
+  const btn = document.getElementById('wp-btn');
+  const human = document.getElementById('wp-human');
+  const ai = document.getElementById('wp-ai');
+  if (btn && human && ai) {
+    let isAI = false;
+    btn.addEventListener('click', () => {
+      isAI = !isAI;
+      human.classList.toggle('wp-hidden', isAI);
+      ai.classList.toggle('wp-hidden', !isAI);
+      btn.textContent = isAI ? 'Restore original' : 'Rewrite with AI';
+    });
+  }
+</script>
